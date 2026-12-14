@@ -1,0 +1,39 @@
+package com.moviebooking.dto.response;
+
+import com.moviebooking.entity.BookingStatus;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.List;
+
+public record BookingResponse(
+        Long id,
+        String bookingCode,
+        String confirmationNumber,
+        Long userId,
+        String customerName,
+        String customerEmail,
+        String customerPhone,
+        Long showId,
+        Long movieId,
+        String movieTitle,
+        String moviePosterUrl,
+        String movieCertification,
+        String movieLanguage,
+        String theatreName,
+        String theatreCity,
+        String theatreAddress,
+        String screenName,
+        LocalDate showDate,
+        LocalTime showTime,
+        String showFormat,
+        Integer seatCount,
+        BigDecimal totalAmount,
+        BookingStatus status,
+        boolean cancellable,
+        List<BookingSeatResponse> seats,
+        PaymentResponse payment,
+        LocalDateTime createdAt,
+        LocalDateTime cancelledAt
+) {}

@@ -1,0 +1,8 @@
+{
+  "name": "CineVault — Movie Ticket Booking System",
+  "description": "Full-stack movie ticket booking platform built with React, TypeScript, Tailwind CSS, Spring Boot 3, Spring Security, and PostgreSQL 16.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

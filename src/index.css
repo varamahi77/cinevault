@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #09090D;
+    color: #F4F4F6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom subtle scrollbars for seat map and date strips */
+.cinema-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.cinema-scroll::-webkit-scrollbar-track {
+  background: #121218;
+}
+.cinema-scroll::-webkit-scrollbar-thumb {
+  background: #2D2D3A;
+  border-radius: 3px;
+}
+.cinema-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED;
+}

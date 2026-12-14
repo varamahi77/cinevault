@@ -1,0 +1,1286 @@
+# PROJECT: MOVIE TICKET BOOKING SYSTEM
+## Complete Java Full Stack Web Application
+
+Act as a senior Java Full Stack Software Architect and UI/UX Designer. Build a complete, production-style Movie Ticket Booking System with a highly attractive, modern, responsive frontend and a fully functional Java Spring Boot backend.
+
+This is a real full-stack application, not a static UI prototype.
+
+Follow every requirement below carefully. Do not skip features, replace technologies, simplify the architecture, or generate incomplete placeholder implementations.
+
+---
+
+# 1. STRICT TECHNOLOGY STACK – MANDATORY
+
+Use ONLY the following technology stack. Do not introduce any alternative frameworks, programming languages, databases, UI libraries, backend frameworks, or external services.
+
+## Frontend
+
+- React.js
+- TypeScript
+- HTML5
+- CSS3
+- Tailwind CSS
+- Axios
+- React Router DOM
+- React Hooks
+- Vite
+
+## Backend
+
+- Java 21
+- Spring Boot 3.x
+- Spring Web
+- Spring Data JPA
+- Hibernate ORM
+- Spring Security
+- BCrypt password hashing
+- Jakarta Bean Validation
+- Apache Maven
+
+## Database
+
+- PostgreSQL 16 Alpine
+- Spring Data JPA
+- Hibernate
+
+## API Documentation and Testing
+
+- REST API
+- HTTP
+- JSON
+- Swagger UI
+- OpenAPI 3.0
+- Springdoc OpenAPI
+- JUnit 5
+- Mockito
+- Postman
+
+## Containerization
+
+- Docker
+- Docker Compose
+- Dockerfile
+- Docker Volumes
+
+### STRICT TECHNOLOGY RESTRICTIONS
+
+Do NOT use:
+
+- Node.js or Express.js as a backend.
+- Python, Django, Flask or FastAPI.
+- MongoDB, MySQL, Firebase or Supabase.
+- Next.js or Angular.
+- Redux or other additional state-management frameworks.
+- Material UI, Bootstrap or other UI frameworks.
+- PHP, Laravel or other backend languages.
+- Redis or message brokers.
+- Third-party payment gateways.
+- Cloud image storage services.
+- Any AI/ML services.
+- Any additional programming language or technology outside the specified stack.
+
+Use React + TypeScript for the frontend and Java + Spring Boot for the backend.
+
+Tailwind CSS must be the only CSS framework.
+
+Use standard Spring Security session-based authentication with secure HTTP sessions and BCrypt. Do not introduce an additional JWT library.
+
+---
+
+# 2. PROJECT OBJECTIVE
+
+Develop a Movie Ticket Booking System where customers can:
+
+1. Register and log in.
+2. Browse available movies.
+3. View movie ratings and information.
+4. Select a movie.
+5. View theatres screening that movie.
+6. Select a theatre and showtime.
+7. Select Silver, Gold and Balcony seats.
+8. Book between 1 and 10 seats.
+9. Pay through simulated UPI or choose cash at the theatre.
+10. Receive a booking confirmation.
+11. View booking history.
+12. Cancel eligible bookings before the show starts.
+
+An administrator must be able to manage movies, movie posters, theatres, screens, seats, ticket prices, shows and bookings.
+
+The entire application must be connected to PostgreSQL.
+
+There must be no hardcoded movie lists, theatre lists, booking records, seat availability or fake backend responses.
+
+All actual application data must come from the backend database.
+
+---
+
+# 3. UI/UX DESIGN – VERY HIGH PRIORITY
+
+The frontend appearance is one of the most important requirements.
+
+Do not create a basic student-project interface.
+
+Create a visually impressive, premium movie-ticketing platform inspired by modern cinema-booking websites.
+
+Use the attached District screenshots as layout and interaction references.
+
+However, create original branding and original UI styling.
+
+## Design direction
+
+- Premium dark cinematic theme.
+- Black and charcoal backgrounds.
+- Purple/violet accent colors.
+- White typography.
+- Subtle gradients.
+- Beautiful movie poster layouts.
+- Rounded movie cards.
+- Smooth hover animations.
+- Elegant transitions.
+- Professional buttons.
+- Proper spacing and alignment.
+- Modern typography.
+- Responsive navigation.
+- High-quality visual hierarchy.
+- Consistent design system.
+
+Use attractive movie posters uploaded by the administrator.
+
+Do not use random broken image URLs.
+
+Display proper fallback images if a poster is unavailable.
+
+## Customer navigation bar
+
+Create a modern navigation bar containing:
+
+- Application logo/name.
+- Home.
+- Movies.
+- My Bookings.
+- Search.
+- User profile.
+- Login/Register or Logout depending on authentication state.
+
+## Movie homepage
+
+The homepage should look like a professional movie-ticketing platform.
+
+Include:
+
+1. Large cinematic hero section.
+2. Featured movie banner.
+3. Currently showing movies.
+4. Upcoming movies.
+5. Popular movies.
+6. Movie search.
+7. Language filters.
+8. Genre filters.
+9. Movie cards in responsive grids.
+
+Each movie card must display:
+
+- Movie poster.
+- Movie title.
+- Rating.
+- Certification.
+- Language.
+- Genre.
+- Release year.
+- View Details / Book Tickets button.
+
+Use attractive card hover effects and image transitions.
+
+Ratings must be displayed clearly at the bottom of each movie card, as requested.
+
+Do not invent ratings. Store and display the rating value entered by the admin.
+
+## Movie details page
+
+Display:
+
+- Large movie poster.
+- Movie title.
+- Rating.
+- Description.
+- Genre.
+- Language.
+- Duration.
+- Release date.
+- Certification.
+- Available theatres.
+- Book Tickets button.
+
+## Theatre listing page
+
+Follow the attached District theatre-listing screenshot.
+
+Display:
+
+- Movie information at the top.
+- Horizontal date selector.
+- Theatre cards.
+- Theatre name.
+- Theatre location.
+- Available showtimes.
+- Screen format.
+- Ticket availability.
+- Show timings.
+
+Selecting a showtime must navigate to seat selection.
+
+## Seat selection page
+
+This page must closely follow the attached third screenshot.
+
+Create a realistic cinema seating layout.
+
+Requirements:
+
+- Screen indicator at the top.
+- Multiple numbered seat rows.
+- Seats displayed in a grid.
+- Different categories separated visually.
+- Seat selection and deselection.
+- Available seats.
+- Selected seats.
+- Booked seats.
+- Disabled seats.
+- Seat category legend.
+- Ticket prices.
+- Selected seat count.
+- Total price.
+- Proceed button.
+
+Seat categories must be:
+
+1. Silver – lowest-priced category.
+2. Gold – middle-priced category.
+3. Balcony – highest-priced category.
+
+Use distinct colors for each category.
+
+Make the seat-selection interface visually polished and easy to understand.
+
+Show the seat number inside each seat.
+
+Prevent selection of already booked seats.
+
+Allow a maximum of 10 seats per booking.
+
+If the customer tries to select an eleventh seat, display a clear validation message.
+
+Show the total price dynamically as seats are selected or removed.
+
+The seat layout and category assignments must come from the backend, not hardcoded frontend arrays.
+
+## Payment page
+
+Create a premium payment interface.
+
+Display:
+
+- Movie information.
+- Theatre.
+- Showtime.
+- Selected seats.
+- Seat categories.
+- Individual ticket prices.
+- Total amount in Indian Rupees.
+- Payment options.
+
+Payment methods:
+
+### Option A: UPI
+
+Display:
+
+- Configured UPI ID.
+- UPI QR code.
+- Amount payable.
+- Simulated payment confirmation button.
+
+No actual UPI transaction or payment gateway integration is required.
+
+When the customer confirms the simulated payment, save the payment record and update the booking status.
+
+Clearly label it as a simulated payment.
+
+### Option B: Cash at Theatre
+
+When the customer selects cash:
+
+- Create a booking.
+- Generate a unique booking confirmation number.
+- Display the confirmation number prominently.
+- Display movie, theatre, showtime and seat information.
+- Show the amount payable at the theatre.
+- Display a message instructing the customer to present the booking number at the theatre and pay cash.
+
+The booking must have a pending cash payment status until the theatre/admin records the payment.
+
+## Booking confirmation page
+
+Display:
+
+- Unique booking ID.
+- Confirmation number.
+- Movie name.
+- Movie poster.
+- Theatre name and address.
+- Date and time.
+- Screen.
+- Seat numbers.
+- Seat categories.
+- Total amount.
+- Payment method.
+- Payment status.
+- Booking status.
+
+Provide a professional digital ticket-style design.
+
+## My Bookings page
+
+Customers should be able to view:
+
+- Upcoming bookings.
+- Completed bookings.
+- Cancelled bookings.
+- Booking ID.
+- Movie.
+- Theatre.
+- Showtime.
+- Selected seats.
+- Amount.
+- Payment status.
+
+Allow cancellation only before the show starts and according to the cancellation rules.
+
+Release cancelled seats so they become available again.
+
+---
+
+# 4. AUTHENTICATION AND AUTHORIZATION
+
+Implement complete authentication.
+
+## Customer registration
+
+Fields:
+
+- Full name.
+- Email.
+- Phone number.
+- Password.
+- Confirm password.
+
+Validations:
+
+- Required fields.
+- Valid email.
+- Valid phone number.
+- Password length and strength.
+- Password confirmation.
+- Duplicate email prevention.
+
+Store passwords using BCrypt hashes.
+
+Never store plain-text passwords.
+
+## Customer login
+
+Allow customers to log in using their registered email and password.
+
+Maintain authentication using Spring Security sessions.
+
+Handle login, logout, unauthorized access and expired sessions properly.
+
+## Role-based access
+
+Two roles:
+
+- CUSTOMER
+- ADMIN
+
+Customers must only access customer functionalities.
+
+Admins must access admin functionalities.
+
+Protect backend endpoints using Spring Security.
+
+Do not rely only on frontend route protection.
+
+An unauthorized customer must not be able to access admin APIs.
+
+Create the initial admin account securely using environment variables during application initialization. Do not hardcode admin passwords in source code.
+
+---
+
+# 5. ADMIN DASHBOARD
+
+Create a completely separate, highly professional admin dashboard.
+
+Design it with:
+
+- Dark sidebar.
+- Modern dashboard cards.
+- Navigation menu.
+- Professional tables.
+- Search and filters.
+- Modal forms.
+- Clear action buttons.
+- Success and error notifications.
+
+## Admin dashboard overview
+
+Display:
+
+- Total customers.
+- Total movies.
+- Total theatres.
+- Total screens.
+- Total shows.
+- Total bookings.
+- Total revenue from recorded payments.
+- Pending cash payments.
+
+All dashboard statistics must be calculated from actual database records.
+
+## Movie management
+
+Admin must be able to:
+
+- Add movies.
+- Upload movie posters.
+- Preview uploaded posters.
+- Edit movies.
+- Delete movies.
+- View movie details.
+- Set movie ratings.
+- Set movie certification.
+- Set language.
+- Set genre.
+- Set description.
+- Set duration.
+- Set release date.
+- Set release status.
+
+Movie poster upload must work through a backend multipart/form-data endpoint.
+
+Store uploaded files in persistent local storage through a Docker volume.
+
+Save the corresponding image location in PostgreSQL.
+
+Do not use external image-hosting services.
+
+## Theatre management
+
+Admin must be able to:
+
+- Add theatres.
+- Edit theatres.
+- Delete theatres.
+- View theatres.
+- Add theatre location and address.
+- Manage theatre details.
+
+## Screen management
+
+A theatre can have multiple screens.
+
+Admin must be able to:
+
+- Add screens to a theatre.
+- Set screen names/numbers.
+- Configure screen capacity.
+- Configure the screen's seat layout.
+
+## Seat management
+
+Admin must configure:
+
+- Seat numbers.
+- Seat rows.
+- Seat category.
+- Silver seats.
+- Gold seats.
+- Balcony seats.
+
+Ensure seats are associated with the correct screen.
+
+## Show management
+
+This is very important.
+
+The admin must manually connect movies, theatres and screens.
+
+Admin must be able to:
+
+- Select an existing movie.
+- Select a theatre.
+- Select a screen belonging to that theatre.
+- Set show date.
+- Set show start time.
+- Set show format.
+- Set ticket price for Silver.
+- Set ticket price for Gold.
+- Set ticket price for Balcony.
+- Publish the show.
+- Edit or cancel the show.
+
+All prices must be in Indian Rupees (₹).
+
+Prices must be configurable for each show.
+
+The category price order must always be:
+
+Silver < Gold < Balcony.
+
+Validate this ordering before saving.
+
+When the customer selects a movie, display only theatres that have active shows for that movie.
+
+Do not automatically assign newly added movies to every theatre.
+
+## Booking management
+
+Admin must be able to:
+
+- View all bookings.
+- Search by booking ID.
+- Search by customer.
+- View payment method.
+- View payment status.
+- View booking status.
+- View selected seats.
+- Verify cash booking confirmation numbers.
+- Mark cash payments as received.
+- View cancelled bookings.
+
+---
+
+# 6. BACKEND ARCHITECTURE – STRICTLY FOLLOW
+
+This is a mandatory requirement.
+
+Use a layered Spring Boot architecture.
+
+The backend MUST strictly follow these packages:
+
+- controller
+- entity
+- repository
+- dto
+- service
+- config
+- security
+- exception
+
+Do not combine these responsibilities.
+
+## Required backend structure
+
+movie-booking-backend/
+
+src/main/java/com/moviebooking/
+
+    MovieBookingApplication.java
+
+    controller/
+        AuthController.java
+        MovieController.java
+        TheatreController.java
+        ScreenController.java
+        ShowController.java
+        SeatController.java
+        BookingController.java
+        PaymentController.java
+        AdminController.java
+
+    entity/
+        User.java
+        Movie.java
+        Theatre.java
+        Screen.java
+        Seat.java
+        Show.java
+        ShowSeat.java
+        Booking.java
+        BookingSeat.java
+        Payment.java
+
+    repository/
+        UserRepository.java
+        MovieRepository.java
+        TheatreRepository.java
+        ScreenRepository.java
+        SeatRepository.java
+        ShowRepository.java
+        ShowSeatRepository.java
+        BookingRepository.java
+        BookingSeatRepository.java
+        PaymentRepository.java
+
+    dto/
+        request/
+        response/
+
+    service/
+        AuthService.java
+        MovieService.java
+        TheatreService.java
+        ScreenService.java
+        ShowService.java
+        SeatService.java
+        BookingService.java
+        PaymentService.java
+        AdminService.java
+
+    config/
+        SecurityConfig.java
+        CorsConfig.java
+        OpenApiConfig.java
+
+    security/
+        CustomUserDetailsService.java
+
+    exception/
+        GlobalExceptionHandler.java
+        ResourceNotFoundException.java
+        DuplicateResourceException.java
+        BookingException.java
+
+src/main/resources/
+    application.properties
+
+## Architecture rules
+
+### Controller
+
+- Handle HTTP requests and responses.
+- Accept DTOs.
+- Validate incoming requests.
+- Call service classes.
+- Return appropriate HTTP status codes.
+- Never contain business logic.
+- Never directly access repositories.
+
+### Entity
+
+- Represent PostgreSQL database tables.
+- Define relationships properly.
+- Use appropriate JPA annotations.
+
+### Repository
+
+- Extend Spring Data JPA repository interfaces.
+- Handle database operations.
+- Define necessary custom query methods.
+
+### DTO
+
+- Separate request DTOs and response DTOs.
+- Never expose sensitive entity information.
+- Never return password hashes.
+
+### Service
+
+- Contain all business logic.
+- Perform validations.
+- Communicate with repositories.
+- Manage transactions.
+- Handle seat booking and payment operations.
+
+### Exception
+
+- Centralized exception handling.
+- Meaningful error messages.
+- Consistent JSON error responses.
+
+Never put all the code inside controllers.
+
+Never place business logic inside entities or repositories.
+
+Maintain proper separation of concerns throughout the project.
+
+---
+
+# 7. DATABASE DESIGN
+
+Use PostgreSQL 16.
+
+Create properly related entities and tables.
+
+Required tables:
+
+1. users
+2. movies
+3. theatres
+4. screens
+5. seats
+6. shows
+7. show_seats
+8. bookings
+9. booking_seats
+10. payments
+
+## Important relationships
+
+- One theatre can have multiple screens.
+- One screen can contain multiple seats.
+- One movie can have multiple shows.
+- One theatre can host multiple shows.
+- One screen can host multiple shows at different times.
+- One customer can create multiple bookings.
+- One show has its own seat availability.
+- One booking can contain multiple seats.
+- One booking has its payment information.
+
+Use foreign keys and proper constraints.
+
+Use suitable PostgreSQL data types.
+
+Use BigDecimal for monetary values.
+
+Use enums for roles, seat categories, booking statuses, payment methods and payment statuses.
+
+## Critical seat availability design
+
+A physical seat belongs to a screen.
+
+However, availability must be tracked separately for each show.
+
+Therefore, implement a ShowSeat entity/table that associates:
+
+- Show.
+- Physical seat.
+- Seat category.
+- Ticket price.
+- Availability status.
+
+A seat booked for one show must remain available for another show at a different time.
+
+Enforce a database-level unique constraint on the combination of show and seat.
+
+---
+
+# 8. BOOKING LOGIC – VERY IMPORTANT
+
+Implement correct booking functionality.
+
+When a customer selects seats:
+
+1. Fetch available seats for the selected show.
+2. Validate the requested seat IDs.
+3. Verify that all requested seats belong to that show.
+4. Verify that all seats are available.
+5. Verify that the number of seats is between 1 and 10.
+6. Calculate the total amount using the stored show-seat prices.
+7. Create the booking.
+8. Associate the selected seats with the booking.
+9. Update seat statuses.
+10. Save the payment information.
+
+All critical booking operations must execute transactionally.
+
+Prevent double booking, including when two customers attempt to book the same seat simultaneously.
+
+Use appropriate database locking and transaction management.
+
+Never trust the frontend for ticket prices, booking amounts or seat availability.
+
+The backend must calculate and validate everything.
+
+If booking fails, do not leave partially booked seats.
+
+---
+
+# 9. PAYMENT LOGIC
+
+Implement two payment methods.
+
+## UPI
+
+- Simulated payment only.
+- Display configured UPI ID.
+- Display a QR code or configured QR image.
+- Display payable amount.
+- Allow simulated payment confirmation.
+- Save the payment transaction record.
+- Mark payment status as SUCCESS only after the simulated confirmation endpoint is processed.
+- Update booking status appropriately.
+
+Clearly mention that this is a demonstration payment and no actual money is transferred.
+
+## CASH
+
+- Generate a unique, unpredictable booking confirmation number.
+- Store it in the database.
+- Display it to the customer.
+- Mark payment status as PENDING.
+- Keep the booking confirmed or reserved according to the implemented cash-booking policy.
+- Admin verifies the number and marks cash as received.
+- Update payment status to SUCCESS after verification.
+
+Do not mark cash as received automatically.
+
+---
+
+# 10. BOOKING CANCELLATION
+
+Allow customers to cancel their own eligible bookings.
+
+Rules:
+
+- Cancellation is allowed only before the show start time.
+- Customers cannot cancel another customer's booking.
+- Cancelled seats must become available again.
+- Update booking status to CANCELLED.
+- Preserve the booking and payment history.
+- Do not delete historical booking records.
+
+Since payment is simulated, record cancellation and any applicable refund status without pretending that a real financial refund has occurred.
+
+---
+
+# 11. REST API DESIGN
+
+Create proper REST endpoints.
+
+Suggested endpoints:
+
+## Authentication
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/auth/logout
+
+GET /api/auth/me
+
+## Movies
+
+GET /api/movies
+
+GET /api/movies/{id}
+
+POST /api/admin/movies
+
+PUT /api/admin/movies/{id}
+
+DELETE /api/admin/movies/{id}
+
+POST /api/admin/movies/{id}/poster
+
+## Theatres
+
+GET /api/theatres
+
+GET /api/movies/{movieId}/theatres
+
+POST /api/admin/theatres
+
+PUT /api/admin/theatres/{id}
+
+DELETE /api/admin/theatres/{id}
+
+## Screens and seats
+
+POST /api/admin/theatres/{theatreId}/screens
+
+POST /api/admin/screens/{screenId}/seats
+
+GET /api/shows/{showId}/seats
+
+## Shows
+
+GET /api/movies/{movieId}/shows
+
+POST /api/admin/shows
+
+PUT /api/admin/shows/{id}
+
+DELETE /api/admin/shows/{id}
+
+## Bookings
+
+POST /api/bookings
+
+GET /api/bookings/my-bookings
+
+GET /api/bookings/{id}
+
+POST /api/bookings/{id}/cancel
+
+## Payments
+
+POST /api/payments/upi/simulate
+
+POST /api/payments/cash
+
+POST /api/admin/payments/{id}/verify-cash
+
+## Admin
+
+GET /api/admin/dashboard
+
+GET /api/admin/bookings
+
+GET /api/admin/customers
+
+You may add other necessary endpoints.
+
+All endpoints must have proper request DTOs, response DTOs, validations, security and error handling.
+
+Generate Swagger UI documentation.
+
+---
+
+# 12. FRONTEND ARCHITECTURE
+
+Use React.js + TypeScript + Vite + Tailwind CSS.
+
+Create reusable components.
+
+Suggested frontend structure:
+
+movie-booking-frontend/
+
+src/
+
+    assets/
+
+    components/
+        Navbar.tsx
+        Footer.tsx
+        MovieCard.tsx
+        MovieGrid.tsx
+        TheatreCard.tsx
+        ShowtimeButton.tsx
+        Seat.tsx
+        SeatLegend.tsx
+        LoadingSpinner.tsx
+        ProtectedRoute.tsx
+        AdminRoute.tsx
+
+    pages/
+        HomePage.tsx
+        RegisterPage.tsx
+        LoginPage.tsx
+        MoviesPage.tsx
+        MovieDetailsPage.tsx
+        TheatreSelectionPage.tsx
+        SeatSelectionPage.tsx
+        PaymentPage.tsx
+        BookingConfirmationPage.tsx
+        MyBookingsPage.tsx
+
+    admin/
+        AdminLayout.tsx
+        AdminDashboard.tsx
+        ManageMovies.tsx
+        ManageTheatres.tsx
+        ManageScreens.tsx
+        ManageShows.tsx
+        ManageSeats.tsx
+        ManageBookings.tsx
+
+    services/
+        api.ts
+        authService.ts
+        movieService.ts
+        theatreService.ts
+        showService.ts
+        bookingService.ts
+        paymentService.ts
+
+    hooks/
+
+    types/
+
+    utils/
+
+    routes/
+
+    App.tsx
+
+    main.tsx
+
+Do not put all pages and API calls into a single file.
+
+Use reusable components, proper TypeScript interfaces, custom hooks where appropriate and clean code.
+
+Use Axios for all backend API requests.
+
+Use React Router for page navigation.
+
+Handle loading states, errors, empty states and authentication states properly.
+
+Use secure session handling and configure Axios to send session cookies where necessary.
+
+---
+
+# 13. RESPONSIVE DESIGN
+
+The entire website must work properly on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+The movie cards should adapt to screen size.
+
+The seat selection screen should support horizontal scrolling where necessary without breaking the layout.
+
+The admin dashboard should have responsive navigation.
+
+Do not allow horizontal overflow across the entire application.
+
+---
+
+# 14. DOCKER CONFIGURATION
+
+Create a complete Docker setup.
+
+Root structure:
+
+movie-ticket-booking/
+
+    movie-booking-backend/
+        Dockerfile
+
+    movie-booking-frontend/
+        Dockerfile
+
+    docker-compose.yml
+
+    README.md
+
+Docker Compose must manage:
+
+1. PostgreSQL container.
+2. Spring Boot backend container.
+3. React frontend container.
+
+Configure:
+
+- PostgreSQL database name.
+- Database username and password through environment variables.
+- Backend database connection.
+- Frontend API communication.
+- Container dependencies.
+- Health checks.
+- Persistent PostgreSQL volume.
+- Persistent movie poster upload volume.
+
+The frontend must communicate with the backend correctly from the browser.
+
+Do not use localhost incorrectly inside Docker containers.
+
+Ensure the application starts with:
+
+docker compose up --build
+
+---
+
+# 15. TESTING REQUIREMENTS
+
+Use JUnit 5 and Mockito.
+
+Create tests for:
+
+- Customer registration.
+- Duplicate email validation.
+- Login.
+- Movie creation.
+- Theatre creation.
+- Show creation.
+- Seat availability.
+- Maximum 10-seat restriction.
+- Double-booking prevention.
+- Total ticket price calculation.
+- UPI simulated payment.
+- Cash booking.
+- Cash verification.
+- Booking cancellation.
+
+Ensure the backend builds and tests successfully.
+
+---
+
+# 16. IMPORTANT BUSINESS RULES
+
+These rules must be implemented throughout the application:
+
+1. Only registered users can book tickets.
+2. Only admins can add movies.
+3. Only admins can upload movie posters.
+4. Only admins can add theatres.
+5. Only admins can create shows.
+6. Admin must manually connect movies to theatres.
+7. A customer must select a movie before selecting a theatre.
+8. A customer must select a show before selecting seats.
+9. A customer can book between 1 and 10 seats.
+10. Silver has the lowest price.
+11. Gold has the middle price.
+12. Balcony has the highest price.
+13. All prices use Indian Rupees (₹).
+14. Seat availability must be show-specific.
+15. Already booked seats cannot be selected.
+16. The backend must calculate the total price.
+17. UPI is simulated, not an actual transaction.
+18. Cash generates a unique booking confirmation number.
+19. Cash payments remain pending until admin verification.
+20. Customers can cancel only before the show starts.
+21. Cancelled seats become available again.
+22. Customer data must remain private.
+23. Admin APIs must be protected.
+24. No fake booking success messages.
+25. No hardcoded application data.
+
+---
+
+# 17. NO STATIC OR DEMO DATABASE DATA
+
+This is mandatory.
+
+Do not insert:
+
+- Sample movies.
+- Sample theatres.
+- Sample bookings.
+- Sample customers.
+- Sample seats presented as real bookings.
+- Fake payment records.
+
+The application must initially have an empty business database.
+
+The administrator must add movies, upload posters, create theatres, configure screens and seats, assign ticket prices and publish shows.
+
+After that, customers can browse the actual records.
+
+The initial admin account is the only permitted bootstrap account, created securely using environment variables.
+
+Do not hardcode credentials in source code.
+
+---
+
+# 18. ERROR HANDLING AND VALIDATION
+
+Implement consistent error responses.
+
+Handle:
+
+- Invalid login.
+- Duplicate registration.
+- Unauthorized access.
+- Forbidden access.
+- Missing movies.
+- Missing theatres.
+- Missing shows.
+- Invalid seat selection.
+- Already-booked seats.
+- More than 10 seats.
+- Invalid ticket prices.
+- Invalid show timings.
+- Invalid payment requests.
+- Invalid cancellation requests.
+- Database connection errors.
+
+Return appropriate HTTP status codes.
+
+Do not expose internal stack traces to frontend users.
+
+Display user-friendly error notifications.
+
+---
+
+# 19. FINAL DELIVERABLES
+
+Generate the complete project with:
+
+1. Complete Spring Boot backend source code.
+2. Complete React + TypeScript frontend source code.
+3. PostgreSQL database configuration.
+4. Proper JPA entities and relationships.
+5. Controller, Entity, Repository, DTO and Service architecture.
+6. Authentication and authorization.
+7. Movie management.
+8. Movie poster uploading.
+9. Theatre management.
+10. Screen and seat management.
+11. Show management.
+12. Seat selection.
+13. Booking functionality.
+14. UPI simulation.
+15. Cash payment workflow.
+16. Booking cancellation.
+17. Customer booking history.
+18. Admin dashboard.
+19. Swagger documentation.
+20. JUnit and Mockito tests.
+21. Dockerfiles.
+22. Docker Compose.
+23. README documentation.
+
+---
+
+# 20. STRICT EXECUTION INSTRUCTIONS FOR GOOGLE AI STUDIO
+
+Follow these instructions carefully:
+
+1. First create the complete project folder structure.
+2. Generate the backend and frontend as separate applications.
+3. Implement the database entities and relationships correctly.
+4. Implement the backend service and repository layers.
+5. Implement REST controllers and DTOs.
+6. Implement Spring Security.
+7. Implement the frontend pages and reusable components.
+8. Connect every frontend feature to the actual backend API.
+9. Implement the complete customer booking workflow.
+10. Implement the complete admin workflow.
+11. Configure Docker.
+12. Verify that all files are consistent and all imports resolve.
+13. Fix compilation errors.
+14. Verify API URLs and frontend Axios configurations.
+15. Ensure the application can run locally and through Docker.
+
+DO NOT:
+
+- Generate only a frontend.
+- Generate only a backend.
+- Create non-functional buttons.
+- Use static JSON as a replacement for backend data.
+- Use mock APIs.
+- Hardcode movie or theatre records.
+- Leave TODO comments instead of implementation.
+- Leave empty service methods.
+- Return fake successful API responses.
+- Mix business logic into controllers.
+- Change the specified technology stack.
+- Skip any requested feature.
+- Replace PostgreSQL with another database.
+- Use external payment gateways.
+
+If the project is too large to generate in one response, generate it in clearly organized phases while preserving the same architecture, folder structure, naming conventions and technology stack.
+
+Do not silently omit features due to response length.
+
+At the end, provide:
+
+- Complete project folder structure.
+- Features implemented.
+- Database configuration.
+- Environment variables required.
+- Commands to run the backend.
+- Commands to run the frontend.
+- Docker commands.
+- Swagger UI URL.
+- API documentation.
+- Testing commands.
+
+The final result must be a complete, integrated, functional Java Full Stack Movie Ticket Booking System with a premium, attractive and responsive user interface.
+
+**FINAL PRIORITY: Functionality, correct backend architecture, database integrity, security and an exceptional frontend UI are equally important.**
